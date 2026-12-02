@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CAREER DAY KAI 2026</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 24px 16px;
+            background: #101827;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            display: grid;
+            place-items: center;
+        }
+
+        main {
+            width: 100%;
+            max-width: 1000px;
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            font-size: clamp(19px, 4vw, 32px);
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            margin: 0 0 22px;
+            font-size: clamp(15px, 3vw, 21px);
+            font-weight: 400;
+            color: #aabbd4;
+        }
+
+        video {
+            display: block;
+            width: 100%;
+            max-height: 72vh;
+            background: #080c14;
+            border-radius: 12px;
+            object-fit: contain;
+            box-shadow: 0 8px 30px #0006;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main>
+        <h1>CAREER DAY KAI 2026</h1>
+        <h2 id="person">Євген Янович</h2>
+
+        <video id="player" controls playsinline preload="metadata">
+            Ваш браузер не підтримує HTML5-відео.
+        </video>
+    </main>
+
+    <script>
+        const videos = {
+            yanovych: {
+                name: 'Євген Янович',
+                file: 'yanovych.mp4'
+            }
+        };
+
+        const id = new URLSearchParams(
+            location.search
+        ).get('video') || 'yanovych';
+
+        const entry = Object.hasOwn(videos, id)
+            ? videos[id]
+            : videos.yanovych;
+
+        document.getElementById('person').textContent = entry.name;
+        document.getElementById('player').src = entry.file;
+    </script>
+
+</body>
+</html>
